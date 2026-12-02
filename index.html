@@ -1,0 +1,130 @@
+﻿<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Chinh Phục Lớp 3 - Kết Nối Tri Thức</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:linear-gradient(135deg,#667eea 0%,#764ba2 50%,#6b8dd6 100%);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:15px;color:#1e293b}
+.top{width:100%;max-width:1100px;background:#fff;padding:12px 22px;border-radius:24px;box-shadow:0 10px 25px rgba(0,0,0,.15);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.brand{font-size:1.35rem;font-weight:900;color:#e11d48}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:none;padding:9px 15px;border-radius:14px;font-weight:800;font-size:.92rem;cursor:pointer;color:#fff;transition:.15s}
+.btn:active{transform:translateY(3px)}
+.b-org{background:#f59e0b;border-bottom:4px solid #b45309}
+.b-blu{background:#3b82f6;border-bottom:4px solid #1d4ed8}
+.b-pur{background:#8b5cf6;border-bottom:4px solid #5b21b6}
+.b-grn{background:#10b981;border-bottom:4px solid #047857}
+.b-gry{background:#64748b;border-bottom:4px solid #334155}
+.star{background:#fef08a;border:2px solid #eab308;padding:6px 14px;border-radius:16px;font-weight:900;color:#854d0e}
+.main{width:100%;max-width:1100px;display:grid;grid-template-columns:290px 1fr;gap:20px}
+@media(max-width:820px){.main{grid-template-columns:1fr}}
+.left,.right{background:rgba(255,255,255,.97);border-radius:28px;padding:24px;box-shadow:0 10px 25px rgba(0,0,0,.15)}
+.left{text-align:center;display:flex;flex-direction:column;align-items:center}
+.ava{width:205px;height:205px;border-radius:50%;background:radial-gradient(circle,#e0f2fe,#7dd3fc);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(56,189,248,.35);margin-bottom:12px;overflow:hidden}
+.ava img{width:185px;height:185px;object-fit:contain;animation:bob 2.5s infinite ease-in-out}
+.emo{font-size:6rem;animation:bob 2.5s infinite ease-in-out}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.msg{background:#f1f5f9;border:2px solid #e2e8f0;border-radius:18px;padding:14px;font-weight:700;font-size:.98rem;line-height:1.45;width:100%;min-height:85px;display:flex;align-items:center;justify-content:center}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.card{border-radius:22px;padding:22px 14px;text-align:center;cursor:pointer;transition:.2s;box-shadow:0 6px 14px rgba(0,0,0,.08)}
+.card:hover:not(.lock){transform:translateY(-6px)}
+.c0{background:linear-gradient(#dbeafe,#bfdbfe);border:3px solid #60a5fa;border-bottom-width:6px}
+.c1{background:linear-gradient(#fce7f3,#fbcfe8);border:3px solid #f472b6;border-bottom-width:6px}
+.c2{background:linear-gradient(#dcfce7,#bbf7d0);border:3px solid #4ade80;border-bottom-width:6px}
+.lock{opacity:.55;cursor:not-allowed;filter:grayscale(50%)}
+.pill{display:inline-block;background:#fff;padding:5px 12px;border-radius:12px;font-weight:800;font-size:.84rem;margin-top:10px}
+.qbox{background:#f8fafc;border:2px solid #e2e8f0;border-left:6px solid #3b82f6;padding:18px;border-radius:18px;font-size:1.2rem;font-weight:800;margin:16px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:580px){.opts{grid-template-columns:1fr}}
+.opt{background:#fff;border:3px solid #cbd5e1;border-bottom-width:5px;border-radius:16px;padding:14px;font-size:1.05rem;font-weight:800;text-align:left;cursor:pointer}
+.opt:hover:not(:disabled){border-color:#3b82f6;background:#eff6ff}
+.ok{background:#d1fae5!important;border-color:#10b981!important;color:#065f46}
+.no{background:#fee2e2!important;border-color:#ef4444!important;color:#991b1b}
+.hide{display:none!important}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:15px}
+.mbox{background:#fff;border-radius:24px;padding:22px;max-width:480px;width:100%}
+.frow{display:flex;justify-content:space-between;align-items:center;margin:8px 0;font-size:.9rem;font-weight:700}
+.cf{position:fixed;width:10px;height:10px;top:-10px;z-index:99;animation:fall 2.4s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}
+</style></head><body>
+<div class="top"><div class="brand">🚀 CHINH PHỤC LỚP 3 (HK1)</div>
+<div class="tools"><button class="btn b-org" onclick="greet()">🔊 Nghe lời chào</button><button class="btn b-blu" id="mBtn" onclick="togMusic()">🎵 Bật nhạc</button><button class="btn b-pur" onclick="document.getElementById('mod').classList.remove('hide')">🖼️ Nạp ảnh & nhạc</button><div class="star">⭐ <span id="st">0</span>/15</div></div></div>
+<div class="main"><div class="left"><div class="ava"><img id="mImg"><div id="mEmo" class="emo hide">🦊</div></div><div class="msg" id="mTxt">Xin chào các nhà thám hiểm nhí! Bấm vào Chặng 1 để bắt đầu nhé!</div></div>
+<div class="right">
+<div id="sMap"><h2 style="text-align:center">🗺️ BẢN ĐỒ KHO BÁU TRI THỨC</h2><p style="text-align:center;color:#64748b;font-weight:700;margin-top:4px">SGK Kết nối tri thức • Vượt từng chặng để mở khóa!</p>
+<div class="grid">
+<div class="card c0" id="c0" onclick="goStg(0)"><div style="font-size:3rem">🔢</div><h3>Chặng 1: Toán</h3><p style="font-size:.88rem;margin:6px 0">Biểu thức, nhân chia & hình học</p><div class="pill" id="p0">▶️ Sẵn sàng</div></div>
+<div class="card c1 lock" id="c1" onclick="goStg(1)"><div style="font-size:3rem">📚</div><h3>Chặng 2: Tiếng Việt</h3><p style="font-size:.88rem;margin:6px 0">Từ loại, so sánh & kiểu câu</p><div class="pill" id="p1">🔒 Đang khóa</div></div>
+<div class="card c2 lock" id="c2" onclick="goStg(2)"><div style="font-size:3rem">🪐</div><h3>Chặng 3: Tiếng Anh</h3><p style="font-size:.88rem;margin:6px 0">Từ vựng & giao tiếp cơ bản</p><div class="pill" id="p2">🔒 Đang khóa</div></div>
+</div></div>
+<div id="sQuiz" class="hide"><div style="display:flex;justify-content:space-between;align-items:center"><button class="btn b-gry" onclick="toMap()">⬅ Bản đồ</button><b id="prg" style="color:#2563eb">Câu 1/5</b><button class="btn b-org" onclick="hint()">💡 Gợi ý</button></div><div class="qbox" id="qt"></div><div class="opts" id="og"></div><div style="text-align:right;margin-top:18px"><button class="btn b-grn hide" id="nxt" onclick="nextQ()">Câu tiếp theo ➔</button></div></div>
+<div id="sWin" class="hide" style="text-align:center;padding:20px"><div id="wEmo" style="font-size:4.5rem">🏆</div><h2 id="wTit" style="color:#e11d48;margin:10px 0"></h2><p id="wDes" style="font-weight:700;color:#475569;margin-bottom:20px"></p><button class="btn b-blu" onclick="toMap()">Quay về Bản đồ ➔</button></div>
+</div></div>
+<div id="mod" class="modal hide"><div class="mbox"><h3>🖼️ Chọn ảnh & nhạc từ máy tính</h3>
+<div class="frow"><span>1. Ảnh Vẫy chào:</span><input type="file" accept="image/*" onchange="upImg('chao',this)"></div>
+<div class="frow"><span>2. Ảnh Vỗ tay vui:</span><input type="file" accept="image/*" onchange="upImg('vui',this)"></div>
+<div class="frow"><span>3. Ảnh Khích lệ:</span><input type="file" accept="image/*" onchange="upImg('khichle',this)"></div>
+<div class="frow"><span>4. Ảnh Gợi ý:</span><input type="file" accept="image/*" onchange="upImg('goiy',this)"></div><hr style="margin:10px 0">
+<div class="frow"><span>5. Nhạc nền:</span><input type="file" accept="audio/*" onchange="upAud('nhacnen',this)"></div>
+<div class="frow"><span>6. Giọng Lời chào:</span><input type="file" accept="audio/*" onchange="upAud('loichao',this)"></div>
+<div class="frow"><span>7. Giọng Khen:</span><input type="file" accept="audio/*" onchange="upAud('khen',this)"></div>
+<div class="frow"><span>8. Giọng Động viên:</span><input type="file" accept="audio/*" onchange="upAud('dongvien',this)"></div>
+<div style="text-align:right;margin-top:14px"><button class="btn b-grn" onclick="document.getElementById('mod').classList.add('hide')">✅ Xong</button></div></div></div>
+<script>
+const D=[
+{n:"Chặng 1: Toán",q:[
+{t:"Câu 1: Giá trị của biểu thức 45 + 15 × 2 là:",o:["A. 120","B. 75","C. 60","D. 90"],a:1,h:"Tính phép nhân 15 × 2 trước rồi cộng với 45 nhé!"},
+{t:"Câu 2: Có 48 quyển vở chia đều cho 6 bạn. Mỗi bạn được:",o:["A. 7 quyển","B. 8 quyển","C. 9 quyển","D. 6 quyển"],a:1,h:"Bảng chia 6: 48 : 6 bằng mấy nhỉ?"},
+{t:"Câu 3: Hình vuông cạnh 7 cm có chu vi là:",o:["A. 14 cm","B. 49 cm","C. 28 cm","D. 21 cm"],a:2,h:"Chu vi hình vuông = độ dài 1 cạnh × 4."},
+{t:"Câu 4: Gấp 9 lên 6 lần rồi giảm đi 4 đơn vị được:",o:["A. 50","B. 54","C. 58","D. 11"],a:0,h:"9 × 6 = 54, sau đó trừ đi 4 đơn vị."},
+{t:"Câu 5: Hình chữ nhật có mấy góc vuông?",o:["A. 2 góc","B. 3 góc","C. 4 góc","D. 1 góc"],a:2,h:"Quan sát quyển sách giáo khoa hình chữ nhật nhé!"}]},
+{n:"Chặng 2: Tiếng Việt",q:[
+{t:"Câu 1: Dòng nào chỉ gồm các từ chỉ hoạt động?",o:["A. Bàn ghế, thước kẻ","B. Chạy nhảy, đọc sách","C. Xinh đẹp, chăm chỉ","D. Bầu trời, đám mây"],a:1,h:"Từ chỉ hoạt động nói về việc làm, cử động."},
+{t:"Câu 2: 'Giọt sương long lanh như hạt ngọc.' So sánh sự vật nào?",o:["A. Giọt sương – hạt ngọc","B. Bầu trời – giọt sương","C. Chiếc lá – hạt ngọc","D. Giọt sương – nắng"],a:0,h:"Tìm hai sự vật đứng ở hai bên từ 'như'."},
+{t:"Câu 3: Câu 'Ôi, vườn hoa đẹp quá!' thuộc kiểu câu gì?",o:["A. Câu hỏi","B. Câu kể","C. Câu cảm","D. Câu khiến"],a:2,h:"Câu bộc lộ cảm xúc có dấu chấm than."},
+{t:"Câu 4: Từ nào viết đúng chính tả?",o:["A. Dòng sông","B. Ròng sông","C. Giòng sông","D. Dòng xông"],a:0,h:"Viết bắt đầu bằng chữ d."},
+{t:"Câu 5: Từ trái nghĩa với 'chăm chỉ' là:",o:["A. Cần cù","B. Siêng năng","C. Lười biếng","D. Ngoan ngoãn"],a:2,h:"Nghĩa ngược lại với sự siêng năng."}]},
+{n:"Chặng 3: Tiếng Anh",q:[
+{t:"Question 1: How do you ask someone's name?",o:["A. How old are you?","B. What's your name?","C. How are you?","D. Where are you from?"],a:1,h:"Mẫu câu hỏi tên ở Unit 1."},
+{t:"Question 2: Open your _____, please! (Mở sách ra)",o:["A. pen","B. ruler","C. book","D. eraser"],a:2,h:"Quyển sách tiếng Anh là book."},
+{t:"Question 3: What colour is the sun?",o:["A. Blue","B. Green","C. Yellow","D. Black"],a:2,h:"Mặt trời màu vàng (Yellow)."},
+{t:"Question 4: I like _____ chess at break time.",o:["A. playing","B. singing","C. drawing","D. swimming"],a:0,h:"Chơi cờ vua dùng playing."},
+{t:"Question 5: Who is she? – She is my _____. (Bà của tớ)",o:["A. grandfather","B. brother","C. father","D. grandmother"],a:3,h:"Bà trong tiếng Anh là grandmother."}]}];
+const cI={},cA={},exts=['.png','.jpg','.jpeg','.webp','.png.png','.png.jpg'],emo={chao:'🦊',vui:'🥳',khichle:'🤔',goiy:'🧐'};
+function setM(s){const im=document.getElementById('mImg'),em=document.getElementById('mEmo');if(cI[s]){im.src=cI[s];im.classList.remove('hide');em.classList.add('hide');return}let i=0;im.classList.remove('hide');em.classList.add('hide');im.onerror=()=>{i++;if(i<exts.length)im.src=s+exts[i];else{im.classList.add('hide');em.innerText=emo[s];em.classList.remove('hide')}};im.src=s+exts[0]}
+const au={nhacnen:new Audio(),loichao:new Audio(),khen:new Audio(),dongvien:new Audio()};au.nhacnen.loop=true;let ctx=null;
+function beep(win){try{if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();(win?[523,659,784,1046]:[330,261]).forEach((f,i)=>{let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,ctx.currentTime+i*.1);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.1+.3);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.1);o.stop(ctx.currentTime+i*.1+.31)})}catch(e){}}
+function say(k,w){['loichao','khen','dongvien'].forEach(x=>{au[x].pause();au[x].currentTime=0});let p=au[k];if(cA[k]){p.src=cA[k];p.play();return}let a=['.mp3','.wav','.m4a','.mp3.mp3'],i=0;p.onerror=()=>{i++;if(i<a.length)p.src=k+a[i];else beep(w)};p.src=k+a[0];p.play().catch(()=>beep(w))}
+let mOn=false,bgT=null;function togMusic(){let b=document.getElementById('mBtn'),p=au.nhacnen;if(!mOn){mOn=true;b.innerText='🔇 Tắt nhạc';if(cA.nhacnen){p.src=cA.nhacnen;p.volume=.35;p.play();return}let a=['.mp3','.wav','.m4a','.mp3.mp3'],i=0;p.onerror=()=>{i++;if(i<a.length)p.src='nhacnen'+a[i];else{bgT=setInterval(()=>{if(mOn)beep(true)},2500)}};p.src='nhacnen'+a[0];p.volume=.35;p.play().catch(()=>{})}else{mOn=false;b.innerText='🎵 Bật nhạc';p.pause();clearInterval(bgT)}}
+function greet(){setM('chao');document.getElementById('mTxt').innerText='Xin chào các nhà thám hiểm nhí! Cùng tớ chinh phục cả 3 chặng thử thách nhé!';say('loichao',true)}
+function upImg(k,el){if(el.files[0]){cI[k]=URL.createObjectURL(el.files[0]);if(k==='chao')setM('chao')}}
+function upAud(k,el){if(el.files[0])cA[k]=URL.createObjectURL(el.files[0])}
+function boom(){for(let i=0;i<30;i++){let d=document.createElement('div');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=['#ff595e','#ffca3a','#8ac926','#1982c4'][i%4];document.body.appendChild(d);setTimeout(()=>d.remove(),2500)}}
+let unl=0,done=[0,0,0],cs=0,cq=0,st=0,ans=false;
+function goStg(i){if(i>unl){setM('khichle');document.getElementById('mTxt').innerText='Chặng này đang khóa! Cậu hoàn thành chặng trước nhé!';return}cs=i;cq=0;document.getElementById('sMap').classList.add('hide');document.getElementById('sWin').classList.add('hide');document.getElementById('sQuiz').classList.remove('hide');loadQ()}
+function loadQ(){ans=false;document.getElementById('nxt').classList.add('hide');let q=D[cs].q[cq];document.getElementById('prg').innerText=`${D[cs].n} - Câu ${cq+1}/5`;document.getElementById('qt').innerText=q.t;setM('chao');document.getElementById('mTxt').innerText='Đọc kỹ đề và chọn đáp án đúng nhé!';let g=document.getElementById('og');g.innerHTML='';q.o.forEach((x,i)=>{let b=document.createElement('button');b.className='opt';b.innerText=x;b.onclick=()=>chk(i,b);g.appendChild(b)})}
+function chk(i,b){if(ans)return;let q=D[cs].q[cq];if(i===q.a){ans=true;b.classList.add('ok');document.querySelectorAll('.opt').forEach(x=>x.disabled=true);setM('vui');document.getElementById('mTxt').innerText='Hoan hô! Cậu giỏi quá đi mất!';say('khen',true);boom();if(!done[cs]){st++;document.getElementById('st').innerText=st}document.getElementById('nxt').classList.remove('hide')}else{b.classList.add('no');b.disabled=true;setM('khichle');document.getElementById('mTxt').innerText='Suýt đúng rồi, thử lại nhé!';say('dongvien',false)}}
+function hint(){setM('goiy');document.getElementById('mTxt').innerText='💡 Gợi ý: '+D[cs].q[cq].h}
+function nextQ(){if(cq<4){cq++;loadQ()}else{done[cs]=1;document.getElementById('p'+cs).innerText='✅ Đã xong';if(cs+1<3&&unl===cs){unl++;document.getElementById('c'+unl).classList.remove('lock');document.getElementById('p'+unl).innerText='▶️ Sẵn sàng'}document.getElementById('sQuiz').classList.add('hide');document.getElementById('sWin').classList.remove('hide');setM('vui');say('khen',true);boom();let all=done.every(x=>x);document.getElementById('wEmo').innerText=all?'👑':'🏅';document.getElementById('wTit').innerText=all?'CHIẾN BINH TOÀN NĂNG LỚP 3!':'Hoàn thành '+D[cs].n;document.getElementById('wDes').innerText=all?`Chúc mừng cậu đạt ${st}/15 sao!`:'Chặng tiếp theo đã mở khóa!'}}
+function toMap(){document.getElementById('sQuiz').classList.add('hide');document.getElementById('sWin').classList.add('hide');document.getElementById('sMap').classList.remove('hide');setM('chao')}
+setM('chao');
+</script><style>
+  .author-card{width:100%;max-width:1100px;margin:22px auto 12px;display:flex;justify-content:flex-start}
+  .author-box{background:linear-gradient(180deg,#FFF6CC 0%,#FDE68A 100%);border:2px solid #F59E0B;border-bottom-width:5px;border-radius:16px;padding:12px 26px;text-align:center;box-shadow:0 6px 15px rgba(0,0,0,.15);color:#451A03}
+  .author-box .lbl{font-size:.88rem;font-weight:700;color:#78350F;margin-bottom:3px}
+  .author-box .names{font-size:1.05rem;font-weight:900;margin-bottom:4px}
+  .author-box .story-link{font-size:.85rem;font-weight:700;text-decoration:underline;cursor:pointer;color:#92400E}
+  .footer-bar{width:100%;background:#6D48C5;color:#fff;text-align:center;padding:14px 16px;margin-top:16px;font-size:.92rem;font-weight:700;border-radius:18px 18px 0 0;box-shadow:0 -4px 15px rgba(0,0,0,.12)}
+  .footer-bar span{text-decoration:underline;cursor:pointer;font-weight:600}
+</style>
+<div class="author-card">
+  <div class="author-box">
+    <div class="lbl">Tác giả</div>
+    <div class="names">Nguyễn Thị Huyền</div>
+    <div class="story-link" onclick="alert('Hành trình chinh phục tri thức lớp 3 được biên soạn nhằm giúp các em học sinh ôn tập kiến thức Toán, Tiếng Việt, Tiếng Anh một cách hào hứng và sinh động nhất!')">Câu chuyện trò chơi</div>
+  </div>
+</div>
+<div class="footer-bar">
+  © 2026 <b>Nguyễn Thị Huyền</b> | Hành trình chinh phục lớp 3. <span onclick="alert('Sản phẩm học liệu số tương tác dành cho học sinh lớp 3 - Bộ sách Kết nối tri thức với cuộc sống.')">Câu chuyện trò chơi</span>
+</div>
+</body></html>
+
+
